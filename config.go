@@ -543,7 +543,9 @@ func (b *ModelBuilder[E]) HasMany[R any](
 	return configureRelation(b, rel)
 }
 
-// HasOne configures a one-to-one relation.
+// HasOne configures a one-to-one relation. For a self-reference, use ForeignKey
+// to identify the key on the related row. Use BelongsTo when the key is on the
+// owner, such as a folder's ParentID.
 func (b *ModelBuilder[E]) HasOne[R any](
 	rel **R,
 ) *RelationBuilder {

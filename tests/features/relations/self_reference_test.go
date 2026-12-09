@@ -132,6 +132,16 @@ func TestSelfReferenceHasOneUsesTheRelatedRowsForeignKey(t *testing.T) {
 		require.NotNil(t, found.Correction)
 		require.Equal(t, "CN-1", found.Correction.Number)
 
+		joined, err := db.Invoices.OrderBy(&Invoices.ID).
+			IncludeJoined(&Invoices.Correction).All(ctx)
+		require.NoError(t, err)
+		require.Len(t, joined, 2)
+		require.Equal(t, original.ID, joined[0].ID)
+		require.NotNil(t, joined[0].Correction)
+		require.Equal(t, original.Correction.ID, joined[0].Correction.ID)
+		require.Equal(t, original.Correction.ID, joined[1].ID)
+		require.Nil(t, joined[1].Correction)
+
 		correction, err := db.Invoices.Where(ant.Eq(&Invoices.ID, original.Correction.ID)).
 			IncludeOne(&Invoices.Original).Single(ctx)
 		require.NoError(t, err)
