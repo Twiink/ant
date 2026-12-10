@@ -247,6 +247,7 @@ On 2026-11-20 the decisions moved from one file, `docs/DECISIONS.md`, to a file 
 | [137](137-stored-tsvector-columns-have-a-separate-match-helper.md) | Stored tsvector columns have a separate Match helper, and Match writes its configuration | active | `postgres` `Match` `MatchVector` `tsvector` `full-text` `regconfig` `indexes` |
 | [159](159-a-sqlite-dsn-names-its-lock-behavior.md) | A SQLite DSN names its lock behavior | active | `sqlite` `dsn` `CheckDSN` `busy_timeout` `_txlock` `SQLITE_BUSY` |
 | [165](165-sql-server-orders-only-where-it-counts.md) | SQL Server gets an ORDER BY only where it counts, and only from the select list under DISTINCT | active | `sqlserver` `order` `subquery` `derived table` `CTE` `DISTINCT` `NULLS FIRST` `NULLS LAST` `paging` |
+| [192](192-mysql-data-source-locations-use-a-fixed-utc-clock.md) | MySQL data source locations use a fixed UTC clock | active | `mysql` `mariadb` `dsn` `CheckDSN` `utc` |
 | [200](200-an-enum-is-cast-only-where-it-is-a-type.md) | A value is cast to an enum only where the enum is a type of its own | active | `Syntax.NoEnumTypes` `Syntax.UntypedValues` `qb.Cast` `Case` `SetExpr` `InsertFrom` `Values` `enum` |
 
 #### Migrations and schema
@@ -389,8 +390,8 @@ Before changing a file, read the decisions about it.
 | `dialect/mysql/inspect.go` | [198](198-mysql-ddl-files-run-without-a-transaction.md) |
 | `dialect/mysql/migrations.go` | [195](195-migrations-run-on-every-database.md) [196](196-column-types-per-database.md) |
 | `dialect/mysql/migrations_test.go` | [198](198-mysql-ddl-files-run-without-a-transaction.md) |
-| `dialect/mysql/mysql.go` | [13](013-mariadb-shares-the-mysql-package.md) [71](071-dependencies-stay-out-of-the-root-package.md) [74](074-dialects-state-their-differences.md) [75](075-generated-values-without-returning.md) [85](085-mysql-reads-the-table-it-writes-through-a-derived-table.md) [140](140-an-update-that-changed-nothing-is-checked-against-the-row.md) [152](152-open-refuses-values-the-driver-cannot-take.md) [164](164-explain-reads-each-databases-plan-statement.md) [180](180-one-kind-tells-a-handler-what-an-error-is.md) [189](189-copies-of-a-grouped-expression-are-one-expression.md) [190](190-arithmetic-on-integers-stays-integer.md) |
-| `dialect/mysql/mysql_test.go` | [13](013-mariadb-shares-the-mysql-package.md) [180](180-one-kind-tells-a-handler-what-an-error-is.md) |
+| `dialect/mysql/mysql.go` | [13](013-mariadb-shares-the-mysql-package.md) [71](071-dependencies-stay-out-of-the-root-package.md) [74](074-dialects-state-their-differences.md) [75](075-generated-values-without-returning.md) [85](085-mysql-reads-the-table-it-writes-through-a-derived-table.md) [140](140-an-update-that-changed-nothing-is-checked-against-the-row.md) [152](152-open-refuses-values-the-driver-cannot-take.md) [164](164-explain-reads-each-databases-plan-statement.md) [180](180-one-kind-tells-a-handler-what-an-error-is.md) [189](189-copies-of-a-grouped-expression-are-one-expression.md) [190](190-arithmetic-on-integers-stays-integer.md) [192](192-mysql-data-source-locations-use-a-fixed-utc-clock.md) |
+| `dialect/mysql/mysql_test.go` | [13](013-mariadb-shares-the-mysql-package.md) [180](180-one-kind-tells-a-handler-what-an-error-is.md) [192](192-mysql-data-source-locations-use-a-fixed-utc-clock.md) |
 | `dialect/mysql/runner.go` | [198](198-mysql-ddl-files-run-without-a-transaction.md) [202](202-ensuredeleted-drops-children-first-and-wipe-runs-on-one-connection.md) |
 | `dialect/mysql/split.go` | [198](198-mysql-ddl-files-run-without-a-transaction.md) |
 | `dialect/postgres/array_test.go` | [43](043-database-specific-helpers.md) |
@@ -720,7 +721,7 @@ Tags on two or more decisions. Search the headers for the rest: `rg -l '^tags: .
 - `bulk-write`: [23](023-guarding-bulk-writes.md) [38](038-bulk-writes.md)
 - `change-tracking`: [92](092-tracked-values-compare-as-stored.md) [93](093-tracking-follows-what-a-save-wrote.md)
 - `check`: [127](127-commands-refuse-to-guess-which-migration-is-meant.md) [130](130-partitioning-is-part-of-the-table.md)
-- `CheckDSN`: [118](118-a-sqlite-dsn-says-whether-foreign-keys-are-on.md) [159](159-a-sqlite-dsn-names-its-lock-behavior.md)
+- `CheckDSN`: [118](118-a-sqlite-dsn-says-whether-foreign-keys-are-on.md) [159](159-a-sqlite-dsn-names-its-lock-behavior.md) [192](192-mysql-data-source-locations-use-a-fixed-utc-clock.md)
 - `Chunk`: [81](081-a-set-operations-members-keep-their-own-paging.md) [142](142-chunk-lets-go-of-a-group-that-has-nothing-to-save.md) [143](143-paging-arguments-out-of-range-are-errpaging.md)
 - `ChunkByKey`: [81](081-a-set-operations-members-keep-their-own-paging.md) [142](142-chunk-lets-go-of-a-group-that-has-nothing-to-save.md) [143](143-paging-arguments-out-of-range-are-errpaging.md)
 - `ci`: [15](015-integration-failures-do-not-fail-ci-yet.md) [191](191-ci-runs-vet-before-the-rest.md)
@@ -744,7 +745,7 @@ Tags on two or more decisions. Search the headers for the rest: `rg -l '^tags: .
 - `Discriminator`: [66](066-several-models-can-share-a-table.md) [90](090-merge-keeps-what-other-writes-keep.md)
 - `DoUpdate`: [80](080-every-write-moves-the-version-on.md) [89](089-one-column-one-value.md) [98](098-an-explicit-write-refuses-the-columns-ant-keeps.md) [103](103-an-upserts-update-stamps-updatedat.md) [170](170-insertfrom-takes-a-conflict-clause.md)
 - `drift`: [55](055-renames.md) [57](057-drift-compares-what-the-server-stored.md) [59](059-adopting-an-existing-database.md) [72](072-partitions-are-not-migrations.md) [73](073-drift-compares-what-models-declare.md) [114](114-an-identity-columns-default-is-not-ants-to-change.md) [119](119-an-upserts-update-writes-the-zero-a-default-field-holds.md) [130](130-partitioning-is-part-of-the-table.md) [133](133-a-concurrent-build-clears-its-leftover.md) [158](158-drift-compares-two-explicit-serial-defaults.md) [173](173-drift-names-the-types-the-models-use-and-do-not-create.md) [174](174-drift-checks-the-views-that-view-models-read.md) [177](177-drift-names-what-it-compared.md) [195](195-migrations-run-on-every-database.md) [197](197-sqlite-rebuilds-a-table-for-what-alter-cannot-change.md)
-- `dsn`: [118](118-a-sqlite-dsn-says-whether-foreign-keys-are-on.md) [159](159-a-sqlite-dsn-names-its-lock-behavior.md) [184](184-the-migrate-commands-name-their-database.md)
+- `dsn`: [118](118-a-sqlite-dsn-says-whether-foreign-keys-are-on.md) [159](159-a-sqlite-dsn-names-its-lock-behavior.md) [184](184-the-migrate-commands-name-their-database.md) [192](192-mysql-data-source-locations-use-a-fixed-utc-clock.md)
 - `Each`: [6](006-return-shapes-and-tracking.md) [27](027-all-returns-t.md) [141](141-a-statement-inside-an-each-loop-on-one-connection-is-refused.md)
 - `embed`: [60](060-one-program-two-jobs.md) [113](113-a-missing-versions-folder-is-an-error.md)
 - `embedded`: [87](087-an-embedded-field-must-be-a-struct-value.md) [125](125-open-refuses-a-model-it-would-misread.md) [139](139-a-field-can-not-ask-for-two-things-ant-can-not-both-do.md) [185](185-an-unexported-embedded-struct-promotes-its-exported-fields.md)
@@ -812,7 +813,7 @@ Tags on two or more decisions. Search the headers for the rest: `rg -l '^tags: .
 - `LogValues`: [46](046-interceptors.md) [68](068-sensitive-values-are-wrapped-when-bound.md)
 - `many-to-many`: [33](033-include-shape-functions.md) [64](064-through-relations-are-read-only-pivots.md) [93](093-tracking-follows-what-a-save-wrote.md)
 - `ManyToMany`: [44](044-many-to-many.md) [125](125-open-refuses-a-model-it-would-misread.md) [138](138-a-uint64-column-on-postgresql-is-numeric.md) [182](182-modelled-join-tables-get-pair-unique-and-full-rows.md)
-- `mariadb`: [13](013-mariadb-shares-the-mysql-package.md) [75](075-generated-values-without-returning.md) [91](091-an-upsert-checks-a-copys-version-on-mysql-and-mariadb.md) [164](164-explain-reads-each-databases-plan-statement.md) [195](195-migrations-run-on-every-database.md) [198](198-mysql-ddl-files-run-without-a-transaction.md)
+- `mariadb`: [13](013-mariadb-shares-the-mysql-package.md) [75](075-generated-values-without-returning.md) [91](091-an-upsert-checks-a-copys-version-on-mysql-and-mariadb.md) [164](164-explain-reads-each-databases-plan-statement.md) [192](192-mysql-data-source-locations-use-a-fixed-utc-clock.md) [195](195-migrations-run-on-every-database.md) [198](198-mysql-ddl-files-run-without-a-transaction.md)
 - `MaxOf`: [145](145-helpers-take-a-field-of-any-type.md) [160](160-sqlite-time-aggregates-read-text.md)
 - `Merge`: [80](080-every-write-moves-the-version-on.md) [89](089-one-column-one-value.md) [90](090-merge-keeps-what-other-writes-keep.md) [166](166-find-reads-the-row-after-a-bulk-delete.md)
 - `meta`: [87](087-an-embedded-field-must-be-a-struct-value.md) [185](185-an-unexported-embedded-struct-promotes-its-exported-fields.md)
@@ -822,7 +823,7 @@ Tags on two or more decisions. Search the headers for the rest: `rg -l '^tags: .
 - `MonthlyPartitions`: [72](072-partitions-are-not-migrations.md) [161](161-a-month-is-read-from-its-bounds.md)
 - `Morph`: [65](065-scoped-relations-use-the-same-filter-path.md) [163](163-includejoined-applies-the-relations-own-conditions.md)
 - `MySQL`: [140](140-an-update-that-changed-nothing-is-checked-against-the-row.md) [186](186-insertmany-reads-back-what-the-database-fills.md)
-- `mysql`: [13](013-mariadb-shares-the-mysql-package.md) [75](075-generated-values-without-returning.md) [85](085-mysql-reads-the-table-it-writes-through-a-derived-table.md) [91](091-an-upsert-checks-a-copys-version-on-mysql-and-mariadb.md) [122](122-what-the-database-fills-is-read-back-by-key.md) [164](164-explain-reads-each-databases-plan-statement.md) [170](170-insertfrom-takes-a-conflict-clause.md) [195](195-migrations-run-on-every-database.md) [198](198-mysql-ddl-files-run-without-a-transaction.md)
+- `mysql`: [13](013-mariadb-shares-the-mysql-package.md) [75](075-generated-values-without-returning.md) [85](085-mysql-reads-the-table-it-writes-through-a-derived-table.md) [91](091-an-upsert-checks-a-copys-version-on-mysql-and-mariadb.md) [122](122-what-the-database-fills-is-read-back-by-key.md) [164](164-explain-reads-each-databases-plan-statement.md) [170](170-insertfrom-takes-a-conflict-clause.md) [192](192-mysql-data-source-locations-use-a-fixed-utc-clock.md) [195](195-migrations-run-on-every-database.md) [198](198-mysql-ddl-files-run-without-a-transaction.md)
 - `naming`: [53](053-names-follow-postgresqls-defaults.md) [67](067-naming-and-conventions-are-global.md) [100](100-probes-are-named-after-their-model-in-the-plural.md) [117](117-the-migrate-program-takes-the-applications-options.md) [132](132-default-names-are-valid-and-distinct.md)
 - `Ne`: [7](007-eq-with-a-nil-pointer.md) [146](146-ne-matches-null-as-go-does.md)
 - `netip`: [125](125-open-refuses-a-model-it-would-misread.md) [134](134-a-type-postgresql-has-a-column-for-maps-to-it-and-reads-back.md) [136](136-an-outer-joins-side-reads-what-only-the-driver-converts.md)
@@ -928,7 +929,7 @@ Tags on two or more decisions. Search the headers for the rest: `rg -l '^tags: .
 - `upsert`: [119](119-an-upserts-update-writes-the-zero-a-default-field-holds.md) [170](170-insertfrom-takes-a-conflict-clause.md)
 - `UseConn`: [79](079-a-tracking-context-serves-one-operation-at-a-time.md) [141](141-a-statement-inside-an-each-loop-on-one-connection-is-refused.md)
 - `UseTx`: [79](079-a-tracking-context-serves-one-operation-at-a-time.md) [141](141-a-statement-inside-an-each-loop-on-one-connection-is-refused.md)
-- `utc`: [41](041-automatic-timestamps.md) [76](076-one-clock-for-times-without-a-zone.md) [84](084-every-time-is-bound-in-utc-where-columns-keep-no-zone.md)
+- `utc`: [41](041-automatic-timestamps.md) [76](076-one-clock-for-times-without-a-zone.md) [84](084-every-time-is-bound-in-utc-where-columns-keep-no-zone.md) [192](192-mysql-data-source-locations-use-a-fixed-utc-clock.md)
 - `UTCTimes`: [74](074-dialects-state-their-differences.md) [76](076-one-clock-for-times-without-a-zone.md)
 - `uuid`: [131](131-a-foreign-key-column-follows-its-target.md) [145](145-helpers-take-a-field-of-any-type.md) [150](150-a-zero-key-nothing-fills-is-refused.md) [168](168-ids-uuidv7-makes-a-uuid-of-any-16-byte-type.md) [179](179-time-ordered-ids-increase-within-a-millisecond.md) [196](196-column-types-per-database.md)
 - `Validate`: [47](047-hooks-run-inside-the-write.md) [157](157-insert-validation-leaves-zero-default-fields-to-the-database.md)
