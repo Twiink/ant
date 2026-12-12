@@ -134,7 +134,7 @@ On 2026-11-20 the decisions moved from one file, `docs/DECISIONS.md`, to a file 
 | [35](035-typed-expressions.md) | Typed expressions | active | `Expr` `IntoExpr` `Project` `aggregate` `typed-expression` |
 | [36](036-derived-tables-keep-the-models-name.md) | Derived tables keep the model's name | amended by [88](088-sql-server-recurses-with-union-all-and-a-path-of-keys.md) | `From` `FromCTE` `FromRaw` `Union` `Recursive` `derived-table` `CTE` |
 | [37](037-references-to-outer-queries.md) | References to outer queries | active | `subquery` `outer-reference` `probes` `terminal-call` `Where` |
-| [39](039-global-filters-are-lazy.md) | Global filters are lazy | active | `global-filter` `qb.Lazy` `tenant` `Find` `identity-map` `join-on` |
+| [39](039-global-filters-are-lazy.md) | Global filters are lazy | amended by [203](203-wide-joins-filter-a-derived-table.md) | `global-filter` `qb.Lazy` `tenant` `Find` `identity-map` `join-on` |
 | [81](081-a-set-operations-members-keep-their-own-paging.md) | A set operation's members keep their own paging | active | `Union` `set-operations` `derived-table` `limit` `offset` `Chunk` `ChunkByKey` `Page` `After` `ErrCursor` |
 | [112](112-a-locking-read-puts-the-row-into-the-tracked-instance.md) | A locking read puts the row into the tracked instance | active | `ForUpdate` `ForShare` `Reload` `identity-map` `refreshLocked` `ConcurrencyError` |
 | [136](136-an-outer-joins-side-reads-what-only-the-driver-converts.md) | An outer join's side reads what only the driver converts | active | `IncludeJoined` `LeftJoin` `Select` `nullableColumn` `netip` `arrays` `Scanner` |
@@ -149,6 +149,7 @@ On 2026-11-20 the decisions moved from one file, `docs/DECISIONS.md`, to a file 
 | [171](171-after-pages-a-nullable-column-whose-order-places-its-nulls.md) | After pages a column that can hold NULL once the order places its NULLs | active | `After` `keyset` `cursor` `ErrCursor` `NULL` `NullsFirst` `NullsLast` `paging` |
 | [189](189-copies-of-a-grouped-expression-are-one-expression.md) | Copies of a grouped expression are one expression to the database | active | `GroupByExpr` `Having` `Order` `Project` `placeholders` `only_full_group_by` |
 | [190](190-arithmetic-on-integers-stays-integer.md) | Arithmetic on an integer Expr stays integer arithmetic | active | `Div` `Plus` `Times` `Sum` `integer-division` `DECIMAL` `numeric` `Expr` |
+| [203](203-wide-joins-filter-a-derived-table.md) | Wide joins filter a derived table | active | `global-filter` `join-on` `RightJoinOn` `FullJoinOn` `tenant` `derived-table` |
 
 #### Writes
 
@@ -374,7 +375,7 @@ Before changing a file, read the decisions about it.
 | `ant_test.go` | [1](001-ant-ordered-replaces-cmp-ordered.md) [4](004-conditions-are-not-tied-to-a-model.md) [17](017-implemented-ahead-of-the-skeleton.md) [18](018-wrong-model-detection.md) [100](100-probes-are-named-after-their-model-in-the-plural.md) |
 | `anttest/anttest.go` | [121](121-a-rollback-forgets-what-its-transaction-began-tracking.md) [188](188-load-keeps-generated-keys-ahead.md) |
 | `assign.go` | [89](089-one-column-one-value.md) [145](145-helpers-take-a-field-of-any-type.md) [200](200-an-enum-is-cast-only-where-it-is-a-type.md) |
-| `builder.go` | [4](004-conditions-are-not-tied-to-a-model.md) [18](018-wrong-model-detection.md) [20](020-queries-are-immutable.md) [34](034-self-joins.md) [37](037-references-to-outer-queries.md) [143](143-paging-arguments-out-of-range-are-errpaging.md) [169](169-a-join-and-a-projection-count-and-show-their-sql.md) |
+| `builder.go` | [4](004-conditions-are-not-tied-to-a-model.md) [18](018-wrong-model-detection.md) [20](020-queries-are-immutable.md) [34](034-self-joins.md) [37](037-references-to-outer-queries.md) [143](143-paging-arguments-out-of-range-are-errpaging.md) [169](169-a-join-and-a-projection-count-and-show-their-sql.md) [203](203-wide-joins-filter-a-derived-table.md) |
 | `cond.go` | [1](001-ant-ordered-replaces-cmp-ordered.md) [4](004-conditions-are-not-tied-to-a-model.md) [7](007-eq-with-a-nil-pointer.md) [23](023-guarding-bulk-writes.md) [68](068-sensitive-values-are-wrapped-when-bound.md) [95](095-in-means-eq-and-other-value-rules.md) [145](145-helpers-take-a-field-of-any-type.md) [146](146-ne-matches-null-as-go-does.md) |
 | `config.go` | [19](019-a-zero-generated-key-means-assign-one.md) [21](021-configuration-runs-when-a-context-opens.md) [41](041-automatic-timestamps.md) [51](051-modeling-added-for-migrations.md) [54](054-foreign-keys.md) [64](064-through-relations-are-read-only-pivots.md) [65](065-scoped-relations-use-the-same-filter-path.md) [119](119-an-upserts-update-writes-the-zero-a-default-field-holds.md) [145](145-helpers-take-a-field-of-any-type.md) [204](204-an-upsert-on-a-discriminated-model-updates-only-its-own-kind.md) |
 | `contrib/otel` | [46](046-interceptors.md) [71](071-dependencies-stay-out-of-the-root-package.md) |
@@ -681,6 +682,7 @@ Before changing a file, read the decisions about it.
 | `tests/tracking_test.go` | [30](030-tracking-follows-keys-not-addresses.md) |
 | `tests/tx_test.go` | [2](002-tx-is-a-generic-method-on-context.md) [31](031-failed-saves.md) [106](106-begin-inside-a-transaction-opens-a-savepoint.md) |
 | `tests/unexported_embedded_test.go` | [185](185-an-unexported-embedded-struct-promotes-its-exported-fields.md) |
+| `tests/wide_join_filters_test.go` | [203](203-wide-joins-filter-a-derived-table.md) |
 | `tests/wide_keys_test.go` | [138](138-a-uint64-column-on-postgresql-is-numeric.md) |
 | `tests/with_tracking_test.go` | [148](148-a-query-with-computed-fields-stays-tracked.md) |
 | `tests/zero_key_test.go` | [150](150-a-zero-key-nothing-fills-is-refused.md) [178](178-a-zero-key-names-a-generator-of-its-own-type.md) |
@@ -745,7 +747,7 @@ Tags on two or more decisions. Search the headers for the rest: `rg -l '^tags: .
 - `DeferForeignKeys`: [197](197-sqlite-rebuilds-a-table-for-what-alter-cannot-change.md) [198](198-mysql-ddl-files-run-without-a-transaction.md)
 - `Delete`: [23](023-guarding-bulk-writes.md) [38](038-bulk-writes.md) [166](166-find-reads-the-row-after-a-bulk-delete.md)
 - `DeletedAt`: [40](040-soft-deletes-are-a-filter.md) [84](084-every-time-is-bound-in-utc-where-columns-keep-no-zone.md) [139](139-a-field-can-not-ask-for-two-things-ant-can-not-both-do.md) [151](151-deletedat-is-a-time-or-null-in-json.md)
-- `derived-table`: [36](036-derived-tables-keep-the-models-name.md) [81](081-a-set-operations-members-keep-their-own-paging.md) [85](085-mysql-reads-the-table-it-writes-through-a-derived-table.md)
+- `derived-table`: [36](036-derived-tables-keep-the-models-name.md) [81](081-a-set-operations-members-keep-their-own-paging.md) [85](085-mysql-reads-the-table-it-writes-through-a-derived-table.md) [203](203-wide-joins-filter-a-derived-table.md)
 - `Dialect`: [12](012-additions-to-the-dialect-contract.md) [14](014-the-dialect-interface-exposes-an-internal-type.md) [49](049-postgresql-first.md) [62](062-the-statement-ast-is-public.md)
 - `dialect`: [164](164-explain-reads-each-databases-plan-statement.md) [167](167-sqlite-row-locks-in-a-transaction-that-holds-the-write-lock.md)
 - `diff`: [11](011-migration-model.md) [82](082-a-rename-must-land-on-a-name-the-models-have.md) [114](114-an-identity-columns-default-is-not-ants-to-change.md) [127](127-commands-refuse-to-guess-which-migration-is-meant.md) [130](130-partitioning-is-part-of-the-table.md) [172](172-an-enum-value-renames-in-place.md) [201](201-diff-writes-no-file-when-there-is-nothing-to-run.md)
@@ -787,7 +789,7 @@ Tags on two or more decisions. Search the headers for the rest: `rg -l '^tags: .
 - `generated-key`: [19](019-a-zero-generated-key-means-assign-one.md) [22](022-inserts-run-one-statement-per-row.md) [90](090-merge-keeps-what-other-writes-keep.md)
 - `GenerateKey`: [150](150-a-zero-key-nothing-fills-is-refused.md) [168](168-ids-uuidv7-makes-a-uuid-of-any-16-byte-type.md) [178](178-a-zero-key-names-a-generator-of-its-own-type.md)
 - `github-actions`: [15](015-integration-failures-do-not-fail-ci-yet.md) [191](191-ci-runs-vet-before-the-rest.md)
-- `global-filter`: [39](039-global-filters-are-lazy.md) [102](102-updatemany-keeps-what-a-bulk-update-keeps.md)
+- `global-filter`: [39](039-global-filters-are-lazy.md) [102](102-updatemany-keeps-what-a-bulk-update-keeps.md) [203](203-wide-joins-filter-a-derived-table.md)
 - `go-vet`: [4](004-conditions-are-not-tied-to-a-model.md) [83](083-antvet-judges-only-what-it-can-see.md)
 - `Gt`: [1](001-ant-ordered-replaces-cmp-ordered.md) [145](145-helpers-take-a-field-of-any-type.md)
 - `Guarded`: [198](198-mysql-ddl-files-run-without-a-transaction.md) [199](199-sql-server-defaults-dependents-and-identity.md)
@@ -809,6 +811,7 @@ Tags on two or more decisions. Search the headers for the rest: `rg -l '^tags: .
 - `Interceptor`: [46](046-interceptors.md) [97](097-spans-name-the-database-the-dialect-talks-to.md)
 - `interval`: [134](134-a-type-postgresql-has-a-column-for-maps-to-it-and-reads-back.md) [135](135-a-column-ant-made-for-an-earlier-default-is-converted-as-ant-stored-it.md)
 - `InTx`: [154](154-the-ctx-carries-the-transaction.md) [155](155-a-bound-transaction-settles-what-its-contexts-did.md)
+- `join-on`: [39](039-global-filters-are-lazy.md) [203](203-wide-joins-filter-a-derived-table.md)
 - `join-table`: [44](044-many-to-many.md) [182](182-modelled-join-tables-get-pair-unique-and-full-rows.md)
 - `JSON`: [42](042-converters-are-scanner-and-valuer.md) [109](109-numbers-inside-an-interface-read-as-json-number.md) [151](151-deletedat-is-a-time-or-null-in-json.md)
 - `json`: [176](176-ants-structs-have-camelcase-json-keys.md) [181](181-a-validation-error-names-the-json-field-and-check-audits-stored-rows.md) [196](196-column-types-per-database.md)
@@ -916,6 +919,7 @@ Tags on two or more decisions. Search the headers for the rest: `rg -l '^tags: .
 - `subquery`: [37](037-references-to-outer-queries.md) [38](038-bulk-writes.md) [83](083-antvet-judges-only-what-it-can-see.md) [165](165-sql-server-orders-only-where-it-counts.md) [175](175-antvet-follows-a-query-built-up-in-a-variable.md)
 - `Sum`: [190](190-arithmetic-on-integers-stays-integer.md) [205](205-a-decimal-compared-with-an-expression-is-cast-to-numeric-on-sqlite.md)
 - `tags`: [125](125-open-refuses-a-model-it-would-misread.md) [139](139-a-field-can-not-ask-for-two-things-ant-can-not-both-do.md)
+- `tenant`: [39](039-global-filters-are-lazy.md) [203](203-wide-joins-filter-a-derived-table.md)
 - `terminal-call`: [18](018-wrong-model-detection.md) [37](037-references-to-outer-queries.md)
 - `time`: [1](001-ant-ordered-replaces-cmp-ordered.md) [84](084-every-time-is-bound-in-utc-where-columns-keep-no-zone.md) [92](092-tracked-values-compare-as-stored.md) [160](160-sqlite-time-aggregates-read-text.md) [196](196-column-types-per-database.md)
 - `timestamps`: [25](025-scanning.md) [41](041-automatic-timestamps.md) [182](182-modelled-join-tables-get-pair-unique-and-full-rows.md) [193](193-insertfrom-fills-maintained-columns.md)
